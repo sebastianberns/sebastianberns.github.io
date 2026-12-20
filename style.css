@@ -1,0 +1,739 @@
+/* sebastianberns.com — ported from CV-2024/src/scss; Pygments token colors are appended by the build */
+
+/* Fonts */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(/fonts/ibm-plex-sans-regular.woff2) format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(/fonts/ibm-plex-sans-italic.woff2) format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(/fonts/ibm-plex-sans-light.woff2) format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(/fonts/ibm-plex-sans-light-italic.woff2) format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(/fonts/ibm-plex-sans-bold.woff2) format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(/fonts/ibm-plex-sans-semibold.woff2) format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url(/fonts/ibm-plex-mono-regular.woff2) format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url(/fonts/ibm-plex-mono-italic.woff2) format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Display";
+  src: url(/fonts/newsreader-display-regular.woff2) format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Display";
+  src: url(/fonts/newsreader-display-italic.woff2) format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Text";
+  src: url(/fonts/newsreader-text-regular.woff2) format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Text";
+  src: url(/fonts/newsreader-text-italic.woff2) format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Text";
+  src: url(/fonts/newsreader-text-light.woff2) format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Text";
+  src: url(/fonts/newsreader-text-light-italic.woff2) format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Text";
+  src: url(/fonts/newsreader-text-bold.woff2) format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Text";
+  src: url(/fonts/newsreader-text-semibold.woff2) format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tokens */
+
+/* Colors with two values follow color-scheme: the system setting, or the
+   theme toggle's choice in <html data-theme="light|dark"> */
+:root {
+  color-scheme: light dark;
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Newsreader Display", Garamond, "Times New Roman", Times, serif;
+  --font-text: "Newsreader Text", Georgia, "Times New Roman", Times, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --weight-text: 400;  /* 300 in dark mode */
+  --weight-bold: 700;  /* 600 in dark mode */
+
+  /* Named colors: light scheme */
+  --ivory: #F4F9E9;
+  --twilightindigo: #1D3461;
+  --steelazure: #1F487E;
+  --balticblue: #376996;
+  --dustydenim: #6290C8;
+  --wisteriablue: #829CBC;
+
+  /* Named colors: dark scheme. The greens mirror the blues' ramp in OKLCH:
+     same relative chroma and spacing, green hue, and lightest for c1 so the
+     contrast order matches light mode */
+  --carbon: #161614;
+  --seafoam: #A1F4C2;
+  --mintleaf: #89E4A1;
+  --pistachio: #86C481;
+  --fern: #54A465;
+  --sage: #69926F;
+
+  /* Named colors: both schemes */
+  --blazeorange: #FE6100;
+  --amberhoney: #F5A900;
+
+  /* Synonyms: the same name in both schemes, used by the .c1–.c7 classes */
+  --c1: light-dark(var(--twilightindigo), var(--seafoam));
+  --c2: light-dark(var(--steelazure), var(--mintleaf));
+  --c3: light-dark(var(--balticblue), var(--pistachio));
+  --c4: light-dark(var(--dustydenim), var(--fern));
+  --c5: light-dark(var(--wisteriablue), var(--sage));
+  --c6: var(--blazeorange);
+  --c7: var(--amberhoney);
+
+  --bg: light-dark(var(--ivory), var(--carbon));
+  --fg: light-dark(#111, #eeede9);
+  --muted: light-dark(#6b6a66, #9a9890);
+  --rule: light-dark(#cfcdc6, #3a3936);
+  --hover: light-dark(#fff, #2a2a27);
+  --selection: #44f;
+  --code-bg: light-dark(#e4e2dc, #2c2c28);
+
+  /* Code highlighting, used by the Pygments style in engine/highlight.py */
+  --hl-comment: var(--muted);
+  --hl-keyword: var(--c3);
+  --hl-name: var(--c1);    /* functions, classes, builtins, shell commands */
+  /* Light mode darkens c6 and c7 in OKLCH to about 3:1 on --code-bg */
+  --hl-string: light-dark(oklch(from var(--blazeorange) calc(l - 0.07) c h), var(--c6));
+  --hl-number: light-dark(oklch(from var(--amberhoney) calc(l - 0.18) c h), var(--c7));  /* also True/None and shell options */
+
+  /* Palette from CV-2024, kept for its classes */
+  --blue: #44f;
+  --green: #1CD961;
+  --red: #FF665E;
+  --yellow: #E6BE0E;
+  --grad-1: #44f;
+  --grad-2: #734DD7;
+  --grad-3: #A255AF;
+  --grad-4: #D15E87;
+  --grad-5: #FF665E;
+  --fullblue: light-dark(#2020BC, #8080ff);
+  --darkblue: light-dark(#161680, #a0a0ff);
+  --gold: #FCA311;
+  --orange: #FF6700;
+  /* IBM colorblind-safe palette */
+  --ibm1: #648FFF;
+  --ibm2: light-dark(#785EF0, #9a86f5);
+  --ibm3: #DC267F;
+  --ibm4: #FE6100;
+  --ibm5: #FFB000;
+  --ibm5b: #F5A900;
+  --darkgreen: light-dark(#004D0F, #4fbf5f);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* Light text on a dark background looks heavier, so dark mode goes one step lighter: light
+   instead of regular, semibold instead of bold (Newsreader Text and IBM Plex Sans; the other
+   families fall back to regular) */
+:root[data-theme="dark"] { --weight-text: 300; --weight-bold: 600; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --weight-text: 300; --weight-bold: 600; }
+}
+
+/* Base */
+
+html {
+  font-size: 16px;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, main, header, footer, section, article, aside,
+h1, h2, h3, h4, h5, h6, p, div, figure, blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol, li {
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.25em;  /* 20px */
+  font-weight: var(--weight-text);
+  line-height: 1.4em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: 1em;
+  font-weight: var(--weight-text);
+}
+
+p {
+  margin-bottom: 0.8em;
+  &:last-child { margin-bottom: 0; }
+}
+
+em, i {
+  font-style: italic;
+  font-weight: var(--weight-text);
+}
+
+/* Keeps the surrounding family: Newsreader Text bold in posts, IBM Plex Sans bold elsewhere */
+b, strong {
+  font-weight: var(--weight-bold);
+}
+
+.italic {
+  font-style: italic;
+  & em, & i { font-style: normal; }
+}
+
+.caps { text-transform: uppercase; }
+
+small { font-size: 1em; }
+
+.small {
+  font-size: 0.6em;  /* 12px */
+  line-height: 1.83333em;
+  margin-bottom: 1.33333em;
+  letter-spacing: 0 !important;
+}
+
+.medium {
+  font-size: 1.4em;
+  line-height: 1.4em;
+}
+
+.large {
+  font-size: 2.1em;
+  line-height: 1.3em;
+}
+
+.serif { font-family: var(--font-display); }
+
+.arrow { padding-bottom: 0.1em; }
+
+@media (min-width: 440px) {
+  .medium { font-size: 1.7em; }
+  .large  { font-size: 2.4em; }
+}
+
+@media (min-width: 560px) {
+  .medium { font-size: 2em; }
+  .large  { font-size: 2.7em; }
+}
+
+@media (min-width: 1200px) {
+  .medium { font-size: 2.4em; }
+  .large  { font-size: 3.2em; }
+}
+
+::selection {
+  background-color: var(--selection);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  padding-block: 0.1em;
+  border-bottom: 1px solid;
+
+  &:hover { background-color: var(--hover); }
+
+  &:focus-visible {
+    outline: 1px solid;
+    outline-offset: 0;
+    background-color: var(--hover);
+  }
+}
+
+.noindent { text-indent: 0; }
+
+.noliststyle {
+  list-style: none;
+  padding-left: 0;
+}
+
+.align-left   { text-align: left; }
+.align-center { text-align: center; }
+.align-right  { text-align: right; }
+
+.intro-p {
+  display: inline;
+  vertical-align: middle;
+}
+
+.intro-p-space-after { margin-right: 0.5em; }
+
+/* Colors */
+
+.c1 { color: var(--c1); }
+.c2 { color: var(--c2); }
+.c3 { color: var(--c3); }
+.c4 { color: var(--c4); }
+.c5 { color: var(--c5); }
+.c6 { color: var(--c6); }
+.c7 { color: var(--c7); }
+
+.blue      { color: var(--blue); }
+.green     { color: var(--green); }
+.red       { color: var(--red); }
+.yellow    { color: var(--yellow); }
+.color-grad-1 { color: var(--grad-1); }
+.color-grad-2 { color: var(--grad-2); }
+.color-grad-3 { color: var(--grad-3); }
+.color-grad-4 { color: var(--grad-4); }
+.color-grad-5 { color: var(--grad-5); }
+.fullblue  { color: var(--fullblue); }
+.darkblue  { color: var(--darkblue); }
+.gold      { color: var(--gold); }
+.orange    { color: var(--orange); }
+.ibm1      { color: var(--ibm1); }
+.ibm2      { color: var(--ibm2); }
+.ibm3      { color: var(--ibm3); }
+.ibm4      { color: var(--ibm4); }
+.ibm5      { color: var(--ibm5); }
+.ibm5b     { color: var(--ibm5b); }
+.darkgreen { color: var(--darkgreen); }
+
+/* Layout */
+
+#nav-list {
+  list-style: lower-latin;
+  padding-left: 1.2em;
+  line-height: 1.6em;
+  margin-bottom: 0.8em;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.6em;
+}
+
+#main {
+  margin: 0 0.8em 3.2em;
+}
+
+.section { padding-top: 4em; }
+
+.subsection { margin-bottom: 3.2em; }
+
+.vspace { height: 4em; }
+
+.col { padding-inline: 0.8em; }
+
+.col-l { margin-bottom: 0.8em; }
+
+.pad { padding-inline: 0.8em; }
+
+@media (min-width: 560px) {
+  #main { margin: 0 1.6em 6.4em; }
+
+  .section { padding-top: 5.6em; }
+
+  /* A table, not a grid: the 10% column padding below resolves against the full width */
+  .cols {
+    display: table;
+    width: 100%;
+  }
+
+  .pad, .col-l { padding-left: 1.6em; }
+  .pad, .col-r { padding-right: 1.6em; }
+
+  .col {
+    display: table-cell;
+    padding-right: 1.6em;
+  }
+}
+
+@media (min-width: 640px) {
+  #main { margin-inline: 3.2em; }
+}
+
+@media (min-width: 880px) {
+  .pad, .col-l { padding-left: 10%; }
+  .pad, .col-r { padding-right: 10%; }
+}
+
+@media (min-width: 1544px) {
+  #main {
+    max-width: 1400px;
+    margin-inline: auto;
+  }
+}
+
+/* Masthead on blog pages */
+
+.masthead .pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.6em;
+}
+
+/* Post lists */
+
+.section-title { margin-bottom: 0.8em; }
+
+.post-list-title {
+  & a { border-bottom: none; }
+  font-family: var(--font-display);
+  font-size: 1.4em;
+  line-height: 1.3em;
+}
+
+.post-list-date {
+  display: block;
+  color: var(--muted);
+  margin: 0.4em 0 0;
+}
+
+.post-list-description { margin: 0.2em 0 0; }
+
+/* Posts */
+
+.post-header {
+  margin-bottom: 2.4em;
+  max-width: 34em;
+}
+
+.post-title {
+  font-size: 2.1em;
+  line-height: 1.15em;
+  margin-bottom: 0.4em;
+  text-wrap: balance;
+}
+
+@media (min-width: 560px) {
+  .post-title { font-size: 2.7em; }
+}
+
+.post-meta {
+  color: var(--muted);
+  margin: 0;
+}
+
+.post-body {
+  max-width: 34em;  /* ~68ch */
+  font-family: var(--font-text);
+  font-size: 1.05em;
+  line-height: 1.55;
+  hyphens: auto;
+  text-wrap: pretty;
+
+  & p, & ul, & ol, & blockquote, & table, & .highlight, & .math.block, & figure {
+    margin-bottom: 1em;
+  }
+
+  & ul, & ol { padding-left: 1.4em; }
+  & li > p { margin-bottom: 0.4em; }
+
+  & h2, & h3, & h4 {
+    position: relative;
+    font-family: var(--font-display);
+    line-height: 1.25;
+    margin: 1.8em 0 0.6em;
+    text-wrap: balance;
+  }
+  & h2 { font-size: 1.6em; }
+  & h3 { font-size: 1.3em; }
+  & h4 { font-size: 1em; font-style: italic; }
+
+  /* Sits in the left gutter, shown on hover */
+  & .header-anchor {
+    position: absolute;
+    right: 100%;
+    margin-right: 0.4em;
+    border: 0;
+    color: var(--muted);
+    opacity: 0;
+    font-family: var(--font-sans);
+    font-size: 0.8em;
+  }
+  & :is(h2, h3, h4):hover .header-anchor,
+  & .header-anchor:focus-visible { opacity: 1; }
+
+  & blockquote {
+    border-left: 2px solid var(--rule);
+    padding-left: 1em;
+    color: var(--muted);
+  }
+
+  & img, & video, & svg:not(mjx-container svg) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  & hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 2em 0;
+  }
+
+  & table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.75em;
+    font-variant-numeric: tabular-nums;
+  }
+  & th, & td {
+    padding: 0.4em 0.8em;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+  }
+  & th { border-bottom-color: var(--fg); font-weight: var(--weight-text); }
+}
+
+/* Code */
+
+code, pre {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-variant-ligatures: none;  /* show -> and != as typed */
+}
+
+pre code { font-size: 1em; }
+
+:not(pre) > code {
+  background: var(--code-bg);
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+  font-size: 0.78em;
+  hyphens: none;
+}
+
+a > code { background: none; padding: 0; }
+
+.highlight pre {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 0.9em 1.1em;
+  overflow-x: auto;
+  line-height: 1.5;
+  tab-size: 4;
+  hyphens: none;
+}
+
+/* Math (MathJax SVG; layout rules are in mathjax.css) */
+
+.math.block {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Footnotes */
+
+.footnote-ref a {
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 0.7em;
+  padding: 0 0.1em;
+}
+
+.footnotes-sep {
+  margin-top: 3em !important;
+}
+
+.footnotes {
+  font-size: 0.85em;
+}
+
+.footnote-backref { border: 0; }
+
+/* Theme toggle: shows the moon in light mode and the sun in dark mode */
+
+.theme-toggle {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+
+  &:hover { background: var(--hover); }
+  &:focus-visible { outline: 2px solid var(--selection); outline-offset: 2px; }
+  &[hidden] { display: none; }
+
+  & svg { width: 1.25rem; height: 1.25rem; }
+  & .icon-sun { display: none; }
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  & .icon-sun { display: block; }
+  & .icon-moon { display: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle {
+    & .icon-sun { display: block; }
+    & .icon-moon { display: none; }
+  }
+}
+
+@media print {
+  .theme-toggle { display: none; }
+}
+
+/* Pygments: SiteStyle (engine/highlight.py) */
+.highlight .c { color: var(--hl-comment); font-style: italic } /* Comment */
+.highlight .err { color: var(--hl-string) } /* Error */
+.highlight .k { color: var(--hl-keyword) } /* Keyword */
+.highlight .ch { color: var(--hl-comment); font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: var(--hl-comment); font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: var(--hl-comment); font-style: italic } /* Comment.Preproc */
+.highlight .cpf { color: var(--hl-comment); font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: var(--hl-comment); font-style: italic } /* Comment.Single */
+.highlight .cs { color: var(--hl-comment); font-style: italic } /* Comment.Special */
+.highlight .gd { color: var(--hl-string) } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .gh { font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: var(--hl-keyword) } /* Generic.Inserted */
+.highlight .go { color: var(--hl-comment) } /* Generic.Output */
+.highlight .gp { color: var(--hl-comment) } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { font-weight: bold } /* Generic.Subheading */
+.highlight .kc { color: var(--hl-number) } /* Keyword.Constant */
+.highlight .kd { color: var(--hl-keyword) } /* Keyword.Declaration */
+.highlight .kn { color: var(--hl-keyword) } /* Keyword.Namespace */
+.highlight .kp { color: var(--hl-keyword) } /* Keyword.Pseudo */
+.highlight .kr { color: var(--hl-keyword) } /* Keyword.Reserved */
+.highlight .kt { color: var(--hl-keyword) } /* Keyword.Type */
+.highlight .m { color: var(--hl-number) } /* Literal.Number */
+.highlight .s { color: var(--hl-string) } /* Literal.String */
+.highlight .na { color: var(--hl-number) } /* Name.Attribute */
+.highlight .nb { color: var(--hl-name) } /* Name.Builtin */
+.highlight .nc { color: var(--hl-name) } /* Name.Class */
+.highlight .nd { color: var(--hl-name) } /* Name.Decorator */
+.highlight .nf { color: var(--hl-name) } /* Name.Function */
+.highlight .nt { color: var(--hl-keyword) } /* Name.Tag */
+.highlight .nv { color: var(--hl-keyword) } /* Name.Variable */
+.highlight .ow { color: var(--hl-keyword) } /* Operator.Word */
+.highlight .mb { color: var(--hl-number) } /* Literal.Number.Bin */
+.highlight .mf { color: var(--hl-number) } /* Literal.Number.Float */
+.highlight .mh { color: var(--hl-number) } /* Literal.Number.Hex */
+.highlight .mi { color: var(--hl-number) } /* Literal.Number.Integer */
+.highlight .mo { color: var(--hl-number) } /* Literal.Number.Oct */
+.highlight .sa { color: var(--hl-string) } /* Literal.String.Affix */
+.highlight .sb { color: var(--hl-string) } /* Literal.String.Backtick */
+.highlight .sc { color: var(--hl-string) } /* Literal.String.Char */
+.highlight .dl { color: var(--hl-string) } /* Literal.String.Delimiter */
+.highlight .sd { color: var(--hl-string); font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: var(--hl-string) } /* Literal.String.Double */
+.highlight .se { color: var(--hl-keyword) } /* Literal.String.Escape */
+.highlight .sh { color: var(--hl-string) } /* Literal.String.Heredoc */
+.highlight .si { color: var(--hl-keyword) } /* Literal.String.Interpol */
+.highlight .sx { color: var(--hl-string) } /* Literal.String.Other */
+.highlight .sr { color: var(--hl-string) } /* Literal.String.Regex */
+.highlight .s1 { color: var(--hl-string) } /* Literal.String.Single */
+.highlight .ss { color: var(--hl-string) } /* Literal.String.Symbol */
+.highlight .bp { font-style: italic } /* Name.Builtin.Pseudo */
+.highlight .fm { color: var(--hl-name) } /* Name.Function.Magic */
+.highlight .vc { color: var(--hl-keyword) } /* Name.Variable.Class */
+.highlight .vg { color: var(--hl-keyword) } /* Name.Variable.Global */
+.highlight .vi { color: var(--hl-keyword) } /* Name.Variable.Instance */
+.highlight .vm { color: var(--hl-keyword) } /* Name.Variable.Magic */
+.highlight .il { color: var(--hl-number) } /* Literal.Number.Integer.Long */
