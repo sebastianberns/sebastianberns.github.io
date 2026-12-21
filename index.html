@@ -16,15 +16,23 @@
     <meta property="og:description" content="Sebastian Berns is a generative machine learning researcher and graphic designer.">
     <meta property="og:url" content="https://sebastianberns.com/">
     <meta property="og:type" content="website">
-    <link rel="preload" href="/fonts/ibm-plex-sans-regular.woff2" as="font" type="font/woff2" crossorigin media="(prefers-color-scheme: light)">
-    <link rel="preload" href="/fonts/ibm-plex-sans-light.woff2" as="font" type="font/woff2" crossorigin media="(prefers-color-scheme: dark)">
     <link rel="preload" href="/fonts/newsreader-display-regular.woff2" as="font" type="font/woff2" crossorigin>
     <script>
-      // Apply the theme toggle's saved choice before first paint
-      try {
-        const theme = localStorage.getItem("theme");
-        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-      } catch {}
+      {
+        // Apply the theme toggle's saved choice before first paint
+        let theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+          if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        } catch {}
+        // Preload the body text weight for the theme in effect: light in dark mode, regular otherwise.
+        // Done here, not with media attributes, so it follows the toggle and not only the system setting
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        const font = document.createElement("link");
+        Object.assign(font, { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous",
+          href: theme === "dark" ? "/fonts/ibm-plex-sans-light.woff2" : "/fonts/ibm-plex-sans-regular.woff2" });
+        document.head.append(font);
+      }
     </script>
     <link rel="stylesheet" href="style.css?v=40577e2b82">
   </head>
